@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SirRambley's Community — TeamSpeak 3 verbinden</title>
+  <style>
+    :root {
+      --bg: #0f1020;
+      --card: #181a30;
+      --border: #2e325c;
+      --accent: #7c5cff;
+      --accent-hover: #9478ff;
+      --cyan: #38d9ff;
+      --text: #eef0ff;
+      --muted: #a4aacb;
+      --ok: #3ddc97;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1d1f42 0%, var(--bg) 65%);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 217, 255, 0.12);
+      border: 1px solid rgba(56, 217, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p.sub { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #5b3df5);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      margin-bottom: 18px;
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .box-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .box-val { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; color: var(--text); word-break: break-all; }
+    .btn-copy {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #232645;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--cyan); color: var(--cyan); }
+    .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--ok); }
+    .footer { margin-top: 16px; font-size: 12px; color: var(--muted); }
+    .footer a { color: var(--cyan); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">RambleyOS • TeamSpeak 3</div>
+    <h1>SirRambley's Community</h1>
+    <p class="sub">
+      Dein TeamSpeak 3 Client sollte sich automatisch öffnen.<br />
+      Falls kein Fenster erscheint, klicke einfach auf den Button unten.
+    </p>
+
+    <a id="connectBtn" class="btn-primary" href="ts3server://88.99.104.250?port=25542">
+      🎙️ TeamSpeak 3 jetzt öffnen
+    </a>
+
+    <div class="box">
+      <div>
+        <div class="box-label">Server-Adresse (IP:Port)</div>
+        <div class="box-val">88.99.104.250:25542</div>
+      </div>
+      <button class="btn-copy" type="button" onclick="copyText('88.99.104.250:25542', this)">Kopieren</button>
+    </div>
+
+    <div class="box">
+      <div>
+        <div class="box-label">Server-Nicknames</div>
+        <div class="box-val">SirRambley &nbsp;•&nbsp; SirRambley's Community</div>
+      </div>
+      <button class="btn-copy" type="button" onclick="copyText('SirRambley', this)">Kopieren</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="footer">
+      Noch kein TeamSpeak? <a href="https://www.teamspeak.com/de/downloads/" target="_blank" rel="noopener">Hier herunterladen</a>
+    </div>
+  </main>
+
+  <script>
+    const TS3_URI = "ts3server://88.99.104.250?port=25542";
+
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        window.location.href = TS3_URI;
+      }, 300);
+    });
+
+    function copyText(text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = "Kopiert ✓";
+        document.getElementById("status").textContent = "In die Zwischenablage kopiert: " + text;
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
