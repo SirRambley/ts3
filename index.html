@@ -1,174 +1,347 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SirRambley's Community — TeamSpeak 3 verbinden</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeamSpeak 3 Quick-Join — SirRambleys Community</title>
+  <meta name="description" content="Direkt mit dem TeamSpeak-3-Server von SirRambleys Community (sirrambley.de / 144.76.112.26:25542) verbinden.">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="icon" type="image/png" href="https://sirrambley.de/static/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="https://sirrambley.de/static/apple-touch-icon.png?v=5">
+
+  <!-- OpenGraph / X Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="RambleyOS · sirrambley.de">
+  <meta property="og:title" content="TeamSpeak 3 Quick-Join — SirRambleys Community">
+  <meta property="og:description" content="Mit einem Klick dem TeamSpeak-3-Server beitreten: sirrambley.de · 144.76.112.26:25542">
+  <meta property="og:url" content="https://join.sirrambley.de/">
+  <meta property="og:image" content="https://sirrambley.de/static/og-card.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SirRambley">
+  <meta name="twitter:title" content="TeamSpeak 3 Quick-Join — SirRambleys Community">
+  <meta name="twitter:description" content="Mit einem Klick dem TeamSpeak-3-Server beitreten: sirrambley.de · 144.76.112.26:25542">
+  <meta name="twitter:image" content="https://sirrambley.de/static/og-card.png?v=5">
+
   <style>
     :root {
-      --bg: #0f1020;
-      --card: #181a30;
-      --border: #2e325c;
-      --accent: #7c5cff;
-      --accent-hover: #9478ff;
-      --cyan: #38d9ff;
-      --text: #eef0ff;
-      --muted: #a4aacb;
-      --ok: #3ddc97;
+      --bg: #0b0a14;
+      --bg-card: rgba(20, 18, 37, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.035);
+      --border: rgba(139, 92, 246, 0.24);
+      --border-strong: rgba(167, 139, 250, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --lavender: #c4b5fd;
+      --green: #22c55e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; }
+
     body {
+      margin: 0;
       min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(124, 58, 237, 0.26), transparent 42%),
+        radial-gradient(circle at 14% 86%, rgba(109, 40, 217, 0.18), transparent 46%),
+        radial-gradient(rgba(167, 139, 250, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d1f42 0%, var(--bg) 65%);
-      color: var(--text);
+      padding: 24px 16px;
     }
+
     .card {
       width: 100%;
-      max-width: 480px;
-      background: var(--card);
+      max-width: 540px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
       text-align: center;
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(56, 217, 255, 0.12);
-      border: 1px solid rgba(56, 217, 255, 0.35);
-      padding: 4px 12px;
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--lavender);
+      font-weight: 600;
     }
-    h1 { font-size: 24px; margin-bottom: 8px; }
-    p.sub { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 22px; }
-    .btn-primary {
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      border: 2px solid var(--border-strong);
+      object-fit: cover;
       display: block;
+      margin: 0 auto 16px auto;
+      background: #141225;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.32);
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #5b3df5);
-      color: #fff;
-      font-size: 16px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      font-size: 1rem;
       font-weight: 700;
       text-decoration: none;
-      border: none;
       cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-      margin-bottom: 18px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.38);
     }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(124, 58, 237, 0.5);
+    }
+
+    .status-note {
+      margin: 12px 0 22px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .info-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      text-align: left;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
     }
-    .box-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .box-val { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 14px; color: var(--text); word-break: break-all; }
+
+    .info-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
     .btn-copy {
       flex-shrink: 0;
       padding: 7px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: #232645;
-      color: var(--text);
-      font-size: 12px;
+      background: rgba(124, 58, 237, 0.14);
+      color: var(--lavender);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .btn-copy:hover { border-color: var(--cyan); color: var(--cyan); }
-    .status { min-height: 20px; margin-top: 10px; font-size: 13px; color: var(--ok); }
-    .footer { margin-top: 16px; font-size: 12px; color: var(--muted); }
-    .footer a { color: var(--cyan); text-decoration: none; }
-    .footer a:hover { text-decoration: underline; }
+
+    .btn-copy:hover {
+      background: rgba(124, 58, 237, 0.28);
+      color: #ffffff;
+      border-color: var(--border-strong);
+    }
+
+    .btn-copy.copied {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .link-pill {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .link-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--lavender);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="badge">RambleyOS • TeamSpeak 3</div>
-    <h1>SirRambley's Community</h1>
-    <p class="sub">
-      Dein TeamSpeak 3 Client sollte sich automatisch öffnen.<br />
-      Falls kein Fenster erscheint, klicke einfach auf den Button unten.
+    <div class="brand-row">
+      <span class="dot"></span>
+      <span>TeamSpeak 3 · Quick-Join</span>
+    </div>
+
+    <img class="avatar" src="https://sirrambley.de/static/bot-avatar.png?v=5" alt="RambleyOS Logo">
+
+    <h1>SirRambleys Community</h1>
+    <p class="subtitle">
+      TeamSpeak 3 wird automatisch gestartet. Falls sich dein Client nicht von selbst &ouml;ffnet, klicke einfach auf den Button oder kopiere eine der Adressen unten.
     </p>
 
-    <a id="connectBtn" class="btn-primary" href="ts3server://sirrambley.de">
-      🎙️ TeamSpeak 3 jetzt öffnen
+    <a id="joinBtn" class="btn-primary" href="ts3server://144.76.112.26?port=25542">
+      &#127911; Jetzt mit TeamSpeak 3 verbinden
     </a>
 
-    <div class="box">
-      <div>
-        <div class="box-label">Server-Adresse (IP:Port)</div>
-        <div class="box-val">sirrambley.de</div>
+    <div class="status-note" id="statusNote">
+      Verbindungsanfrage an <code>144.76.112.26:25542</code> wird vorbereitet&hellip;
+    </div>
+
+    <section class="info-list" aria-label="Verbindungsdaten">
+      <div class="info-row">
+        <div>
+          <span class="info-label">Server-Domain (empfohlen)</span>
+          <span class="info-val">sirrambley.de</span>
+        </div>
+        <button type="button" class="btn-copy" data-copy="sirrambley.de">Kopieren</button>
       </div>
-      <button class="btn-copy" type="button" onclick="copyText('sirrambley.de', this)">Kopieren</button>
-    </div>
 
-    <div class="box">
-      <div>
-        <div class="box-label">Server-Nicknames</div>
-        <div class="box-val">SirRambleys Community</div>
+      <div class="info-row">
+        <div>
+          <span class="info-label">Direkte IP-Adresse</span>
+          <span class="info-val">144.76.112.26:25542</span>
+        </div>
+        <button type="button" class="btn-copy" data-copy="144.76.112.26:25542">Kopieren</button>
       </div>
-      <button class="btn-copy" type="button" onclick="copyText('SirRambley', this)">Kopieren</button>
-    </div>
 
-    <div id="status" class="status"></div>
+      <div class="info-row">
+        <div>
+          <span class="info-label">myTeamSpeak Server-Nickname</span>
+          <span class="info-val">SirRambleys Community</span>
+        </div>
+        <button type="button" class="btn-copy" data-copy="SirRambleys Community">Kopieren</button>
+      </div>
+    </section>
 
-    <div class="footer">
-      Noch kein TeamSpeak? <a href="https://www.teamspeak.com/de/downloads/" target="_blank" rel="noopener">Hier herunterladen</a>
-    </div>
+    <nav class="links-row" aria-label="Weitere Links">
+      <a class="link-pill" href="https://sirrambley.de">Website (sirrambley.de)</a>
+      <a class="link-pill" href="https://discord.gg/WCB9vK7Bca" target="_blank" rel="noopener">Discord Community</a>
+      <a class="link-pill" href="https://x.com/SirRambley" target="_blank" rel="noopener">X (@SirRambley)</a>
+      <a class="link-pill" href="https://www.teamspeak.com/de/downloads/" target="_blank" rel="noopener">TS3 Client laden</a>
+    </nav>
   </main>
 
+  <footer>
+    RambleyOS &middot; <a href="https://sirrambley.de/impressum">Impressum</a> &middot; <a href="https://sirrambley.de/privacy">Datenschutz</a>
+  </footer>
+
   <script>
-    const TS3_URI = "ts3server://sirrambley.de";
+    (function () {
+      const tsUrl = "ts3server://144.76.112.26?port=25542";
+      const statusNote = document.getElementById("statusNote");
 
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        window.location.href = TS3_URI;
-      }, 300);
-    });
+      // Automatischer Quick-Join-Versuch nach kurzem Laden
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          window.location.href = tsUrl;
+          if (statusNote) {
+            statusNote.innerHTML = 'Kein Fenster erschienen? Klicke oben auf <strong>Verbinden</strong> oder gib <code>sirrambley.de</code> direkt in TeamSpeak 3 ein.';
+          }
+        }, 700);
+      });
 
-    function copyText(text, btn) {
-      const done = () => {
-        const prev = btn.textContent;
-        btn.textContent = "Kopiert ✓";
-        document.getElementById("status").textContent = "In die Zwischenablage kopiert: " + text;
-        setTimeout(() => { btn.textContent = prev; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); cb(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
+      // Kopieren-Buttons
+      document.querySelectorAll(".btn-copy").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          const val = btn.getAttribute("data-copy") || "";
+          try {
+            await navigator.clipboard.writeText(val);
+            const orig = btn.textContent;
+            btn.textContent = "Kopiert!";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove("copied");
+            }, 1600);
+          } catch (e) {
+            window.prompt("Bitte manuell kopieren:", val);
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
